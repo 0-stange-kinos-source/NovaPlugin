@@ -1,0 +1,19 @@
+name: NovaPlugin
+version: '1.0.1'
+main: de.nova.legendary.NovaPlugin
+api-version: '1.21.11'
+description: Legendary weapons, the Aetherforge and player heads
+commands:
+  nova:
+    description: Controls all NovaPlugin features
+    usage: /nova help
+permissions:
+  nova.admin:
+    description: All /nova commands
+    default: op
+  nova.recipes:
+    description: View legendary recipes
+    default: true
+  nova.ban.exempt:
+    description: Cannot be banned by the Level Up Blade
+    default: false

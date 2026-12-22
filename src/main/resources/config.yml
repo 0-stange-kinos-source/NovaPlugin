@@ -1,0 +1,169 @@
+# Every value can be changed in game: /nova set <key> <value>
+# Texts use MiniMessage colors, e.g. <gold>Text
+
+general:
+  # Legendaries cannot be enchanted, repaired or renamed
+  block-enchanting: true
+  # Legendaries drop on death, even with keepInventory on
+  drop-on-death: true
+  # Dropped legendaries do not despawn or burn
+  protect-dropped-items: true
+  announce-crafts: true
+
+aetherforge:
+  name: "<light_purple><bold>Aetherforge"
+  # Protects the block from explosions and mobs
+  protect: true
+
+crafting:
+  # Each legendary weapon exists only once
+  once-only: true
+  # Can a destroyed weapon (e.g. lost in the void) be crafted again?
+  recraft-when-destroyed: false
+  # Each head in a recipe must come from a different player
+  unique-heads: true
+  # The vanilla mace cannot be crafted in normal crafting tables
+  block-vanilla-mace: true
+
+heads:
+  drop-on-player-kill: true
+  drop-chance: 100.0
+
+dragon-egg:
+  enabled: true
+  # Total hearts (the normal amount is 10)
+  hearts: 20.0
+
+weapons:
+  heart-blade:
+    enabled: true
+    name: "<red><bold>Heart Blade"
+    lore: "<gray>Every player kill heals you."
+    attack-damage: 8.0
+    attack-speed: 1.6
+    regen-level: 3
+    regen-seconds: 10.0
+    enchantments:
+      sharpness: 7
+      looting: 3
+  stun-axe:
+    enabled: true
+    name: "<yellow><bold>Stun Axe"
+    lore: "<gray>Critical hits stun your enemy."
+    attack-damage: 10.0
+    attack-speed: 1.0
+    crits-needed: 5
+    # The counter restarts after this long without a crit
+    crit-reset-seconds: 10.0
+    stun-seconds: 5.0
+    # Stunned players also cannot attack
+    stun-blocks-attacks: false
+    # 1.5 = shields stay disabled 50% longer
+    shield-disable-multiplier: 1.5
+    enchantments:
+      sharpness: 7
+      efficiency: 5
+      silk_touch: 1
+  level-up-blade:
+    enabled: true
+    name: "<aqua><bold>Level Up Blade"
+    lore: "<gray>Grows stronger with every player kill."
+    attack-damage: 8.0
+    attack-speed: 1.6
+    # Player kills needed per level (0 = level off)
+    levels:
+      strength-1: 1
+      speed-1: 3
+      speed-2: 5
+      strength-2: 7
+      glowing: 9
+      weaving: 10
+      ban: 50
+    # When is progress lost?
+    progress-reset:
+      drop: false
+      death: true
+      owner-change: true
+      leave-inventory: false
+      logout: false
+    ban:
+      exempt-ops: true
+      # Bans end when the blade's holder dies
+      release-on-death: true
+    enchantments:
+      sharpness: 7
+      looting: 3
+  battle-axe:
+    enabled: true
+    name: "<gold><bold>Battle Axe"
+    lore: "<gray>An axe as fast as a sword."
+    attack-damage: 10.0
+    attack-speed: 1.6
+    enchantments:
+      sharpness: 7
+      efficiency: 5
+      silk_touch: 1
+  mace:
+    enabled: true
+    name: "<dark_purple><bold>Mace"
+    lore: "<gray>Right click to dash."
+    attack-damage: 6.0
+    attack-speed: 0.6
+    dash-enabled: true
+    dash-range: 5.0
+    dash-cooldown: 10.0
+    enchantments:
+      wind_burst: 1
+
+# 9 slots per recipe, from top left to bottom right
+recipes:
+  heart-blade:
+    - PLAYER_HEAD
+    - CONDUIT
+    - PLAYER_HEAD
+    - ENCHANTED_GOLDEN_APPLE
+    - NETHER_STAR
+    - ENCHANTED_GOLDEN_APPLE
+    - PLAYER_HEAD
+    - BREEZE_ROD
+    - PLAYER_HEAD
+  stun-axe:
+    - PLAYER_HEAD
+    - HEAVY_CORE
+    - PLAYER_HEAD
+    - NETHERITE_INGOT
+    - NETHER_STAR
+    - NETHERITE_INGOT
+    - PLAYER_HEAD
+    - BREEZE_ROD
+    - PLAYER_HEAD
+  level-up-blade:
+    - ELYTRA
+    - TURTLE_HELMET
+    - NETHERITE_BLOCK
+    - NETHER_STAR
+    - PLAYER_HEAD
+    - SILENCE_ARMOR_TRIM_SMITHING_TEMPLATE
+    - ECHO_SHARD
+    - BREEZE_ROD
+    - HEAVY_CORE
+  battle-axe:
+    - PLAYER_HEAD
+    - RABBIT_FOOT
+    - PLAYER_HEAD
+    - NETHERITE_AXE
+    - NETHER_STAR
+    - NETHERITE_SWORD
+    - PLAYER_HEAD
+    - BREEZE_ROD
+    - PLAYER_HEAD
+  mace:
+    - EMPTY
+    - HEAVY_CORE
+    - EMPTY
+    - EMPTY
+    - BREEZE_ROD
+    - EMPTY
+    - EMPTY
+    - EMPTY
+    - EMPTY
