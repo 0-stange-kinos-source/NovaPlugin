@@ -1,19 +1,29 @@
-name: NovaPlugin
-version: '1.0.1'
-main: de.nova.legendary.NovaPlugin
+name: Aetherforge
+version: '1.1.0'
+main: de.aetherforge.AetherforgePlugin
 api-version: '1.21.11'
 description: Legendary weapons, the Aetherforge and player heads
 commands:
-  nova:
-    description: Controls all NovaPlugin features
-    usage: /nova help
+  aetherforge:
+    description: Controls all Aetherforge features
+    usage: /aetherforge help
+    aliases: [nova]
 permissions:
-  nova.admin:
-    description: All /nova commands
+  aetherforge.admin:
+    description: All /aetherforge commands
     default: op
-  nova.recipes:
+  aetherforge.recipes:
     description: View legendary recipes
     default: true
-  nova.ban.exempt:
+  aetherforge.ban.exempt:
     description: Cannot be banned by the Level Up Blade
     default: false
+  # Old names from NovaPlugin, so permissions that were already granted keep working
+  nova.admin:
+    default: false
+    children:
+      aetherforge.admin: true
+  nova.ban.exempt:
+    default: false
+    children:
+      aetherforge.ban.exempt: true

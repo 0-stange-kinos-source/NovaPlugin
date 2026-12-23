@@ -1,14 +1,22 @@
-# NovaPlugin
+# Aetherforge
 
 A Paper plugin for Minecraft **1.21.11** with five legendary weapons, a custom crafting table (the Aetherforge), player heads and a dragon egg that grants extra hearts.
 
 ## Installation
 
-1. Put `NovaPlugin-1.0.1.jar` into the server's `plugins` folder.
+1. Put `Aetherforge-1.1.0.jar` into the server's `plugins` folder.
 2. Restart the server.
-3. In game, run `/nova forge` as an operator and place the Aetherforge.
+3. In game, run `/aetherforge forge` as an operator and place the Aetherforge.
 
 The server needs Paper 1.21.11 and Java 21.
+
+### Updating from NovaPlugin
+
+This plugin used to be called NovaPlugin. Stop the server, delete the old `NovaPlugin` jar, add the new one and start the server. Settings, kills, bans and existing items are kept: on the first start the plugin copies `config.yml` and `data.yml` from `plugins/NovaPlugin`.
+
+## The Aetherforge
+
+The Aetherforge looks like a crafting table and is only available by command. Once placed, it can only be broken in creative mode. Explosions, pistons and mobs cannot destroy it either. `/aetherforge set aetherforge.protect off` turns this protection off.
 
 ## Weapons
 
@@ -42,7 +50,7 @@ A ban ends as soon as the blade's holder dies or loses their progress. Operators
 
 ## Recipes
 
-The recipes only work in the Aetherforge. Each player head in a recipe must come from a different player. Players drop their head when another player kills them.
+The recipes only work in the Aetherforge, and the Aetherforge crafts nothing else. Each player head in a recipe must come from a different player. Players drop their head when another player kills them.
 
 **Heart Blade**
 
@@ -84,26 +92,28 @@ Anyone with the dragon egg in their inventory has 20 hearts in total.
 
 ## Commands
 
-All commands need the `nova.admin` permission, which operators have by default. Every player can use `/nova recipe show`.
+Every command also works with `/nova` instead of `/aetherforge`.
+
+All commands need the `aetherforge.admin` permission, which operators have by default. Every player can use `/aetherforge recipe show`.
 
 | Command | What it does |
 | --- | --- |
-| `/nova help` | Show all commands |
-| `/nova forge [player] [amount]` | Give an Aetherforge |
-| `/nova give <player> <weapon>` | Give a weapon |
-| `/nova unique status` | Show which weapons are already taken |
-| `/nova unique reset <weapon>` | Allow a weapon to be crafted again; the old copy disappears |
-| `/nova recipe show [weapon]` | View a recipe |
-| `/nova recipe set <weapon> <1-9> <item\|empty>` | Change one slot of a recipe |
-| `/nova dash range <blocks>` | Set the dash distance |
-| `/nova dash cooldown <seconds>` | Set the dash cooldown |
-| `/nova enchant <weapon> <enchantment> <level>` | Change an enchantment; level 0 removes it |
-| `/nova progress show\|set\|reset <player> [kills]` | Level Up Blade kills |
-| `/nova progressreset <reason> on\|off` | Choose when progress is lost |
-| `/nova bans list\|remove\|clear [player]` | Level Up Blade bans |
-| `/nova settings [search]` | Show all settings |
-| `/nova get\|set\|default <key> [value]` | Read, change or reset a setting |
-| `/nova reload` | Reload `config.yml` |
+| `/aetherforge help` | Show all commands |
+| `/aetherforge forge [player] [amount]` | Give an Aetherforge |
+| `/aetherforge give <player> <weapon>` | Give a weapon |
+| `/aetherforge unique status` | Show which weapons are already taken |
+| `/aetherforge unique reset <weapon>` | Allow a weapon to be crafted again; the old copy disappears |
+| `/aetherforge recipe show [weapon]` | View a recipe |
+| `/aetherforge recipe set <weapon> <1-9> <item\|empty>` | Change one slot of a recipe |
+| `/aetherforge dash range <blocks>` | Set the dash distance |
+| `/aetherforge dash cooldown <seconds>` | Set the dash cooldown |
+| `/aetherforge enchant <weapon> <enchantment> <level>` | Change an enchantment; level 0 removes it |
+| `/aetherforge progress show\|set\|reset <player> [kills]` | Level Up Blade kills |
+| `/aetherforge progressreset <reason> on\|off` | Choose when progress is lost |
+| `/aetherforge bans list\|remove\|clear [player]` | Level Up Blade bans |
+| `/aetherforge settings [search]` | Show all settings |
+| `/aetherforge get\|set\|default <key> [value]` | Read, change or reset a setting |
+| `/aetherforge reload` | Reload `config.yml` |
 
 Weapons: `heart-blade`, `stun-axe`, `level-up-blade`, `battle-axe`, `mace`
 
@@ -121,9 +131,9 @@ Reasons for `progressreset`:
 
 | Permission | Meaning | Default |
 | --- | --- | --- |
-| `nova.admin` | All commands | operators |
-| `nova.recipes` | View recipes | everyone |
-| `nova.ban.exempt` | Cannot be banned by the Level Up Blade | nobody |
+| `aetherforge.admin` | All commands | operators |
+| `aetherforge.recipes` | View recipes | everyone |
+| `aetherforge.ban.exempt` | Cannot be banned by the Level Up Blade | nobody |
 
 ## Building
 
@@ -139,5 +149,5 @@ The finished file is then in `target/`.
 
 The workflow in `.github/workflows/build.yml` builds the plugin on every push. The contents of this folder must sit at the root of the repository, including the hidden `.github` folder.
 
-- **Download the file:** open *Actions* in the repository, open the latest run and download *NovaPlugin* at the bottom.
-- **Create a release:** push a tag such as `v1.0.1`. The workflow then creates a release with the plugin file attached.
+- **Download the file:** open *Actions* in the repository, open the latest run and download *Aetherforge* at the bottom.
+- **Create a release:** push a tag such as `v1.1.0`. The workflow then creates a release with the plugin file attached.

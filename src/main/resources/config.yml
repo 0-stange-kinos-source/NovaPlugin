@@ -1,4 +1,4 @@
-# Every value can be changed in game: /nova set <key> <value>
+# Every value can be changed in game: /aetherforge set <key> <value>
 # Texts use MiniMessage colors, e.g. <gold>Text
 
 general:
@@ -12,7 +12,7 @@ general:
 
 aetherforge:
   name: "<light_purple><bold>Aetherforge"
-  # Protects the block from explosions and mobs
+  # A placed Aetherforge can only be broken in creative mode
   protect: true
 
 crafting:
