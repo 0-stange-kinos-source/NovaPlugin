@@ -28,11 +28,11 @@ jobs:
       - name: Upload plugin file
         uses: actions/upload-artifact@v7
         with:
-          name: NovaPlugin
-          path: target/NovaPlugin-*.jar
+          name: Aetherforge
+          path: target/Aetherforge-*.jar
           if-no-files-found: error
 
-  # Runs only for tags like v1.0.1 and attaches the plugin file to a release.
+  # Runs only for tags like v1.1.0 and attaches the plugin file to a release.
   release:
     if: startsWith(github.ref, 'refs/tags/v')
     needs: build
@@ -42,9 +42,9 @@ jobs:
     steps:
       - uses: actions/download-artifact@v8
         with:
-          name: NovaPlugin
+          name: Aetherforge
 
       - name: Create release
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh release create "$GITHUB_REF_NAME" NovaPlugin-*.jar --repo "$GITHUB_REPOSITORY" --title "$GITHUB_REF_NAME" --generate-notes
+        run: gh release create "$GITHUB_REF_NAME" Aetherforge-*.jar --repo "$GITHUB_REPOSITORY" --title "$GITHUB_REF_NAME" --generate-notes
