@@ -1,0 +1,27 @@
+{
+  "model": {
+    "type": "minecraft:select",
+    "property": "minecraft:custom_model_data",
+    "index": 0,
+    "cases": [
+      {
+        "when": "aetherforge:heart-blade",
+        "model": {
+          "type": "minecraft:model",
+          "model": "aetherforge:item/heart_blade"
+        }
+      },
+      {
+        "when": "aetherforge:level-up-blade",
+        "model": {
+          "type": "minecraft:model",
+          "model": "aetherforge:item/level_up_blade"
+        }
+      }
+    ],
+    "fallback": {
+      "type": "minecraft:model",
+      "model": "minecraft:item/netherite_sword"
+    }
+  }
+}

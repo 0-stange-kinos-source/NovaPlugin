@@ -4,11 +4,21 @@ A Paper plugin for Minecraft **1.21.11** with five legendary weapons, a custom c
 
 ## Installation
 
-1. Put `Aetherforge-1.1.0.jar` into the server's `plugins` folder.
+1. Put `Aetherforge-1.2.0.jar` into the server's `plugins` folder.
 2. Restart the server.
 3. In game, run `/aetherforge forge` as an operator and place the Aetherforge.
 
 The server needs Paper 1.21.11 and Java 21.
+
+### Resource pack
+
+`Aetherforge-ResourcePack-1.0.0.zip` is for Minecraft 1.21.11. Players put it into their `resourcepacks` folder and activate it under *Options > Resource Packs*. It is optional: without it, everything looks like the vanilla items.
+
+Only legendary items and the Aetherforge change. Normal netherite swords, axes and crafting tables keep their look, and the Mace has its vanilla texture. Weapons made with an older plugin version get their texture as soon as a player carries them. The pack needs plugin version 1.2.0 or newer.
+
+A placed Aetherforge is covered by an item display that carries the texture. `/aetherforge set aetherforge.custom-look off` removes it. Legendaries do not shimmer; `/aetherforge set general.enchantment-glint on` brings the shimmer back.
+
+The files of the pack are in `resourcepack/`. To build the zip, pack the *contents* of that folder, so that `pack.mcmeta` is at the top level.
 
 ### Updating from NovaPlugin
 
@@ -16,7 +26,7 @@ This plugin used to be called NovaPlugin. Stop the server, delete the old `NovaP
 
 ## The Aetherforge
 
-The Aetherforge looks like a crafting table and is only available by command. Once placed, it can only be broken in creative mode. Explosions, pistons and mobs cannot destroy it either. `/aetherforge set aetherforge.protect off` turns this protection off.
+The Aetherforge is only available by command. With the resource pack it is a white and purple crafting table, without it a normal one. Once placed, it can only be broken in creative mode. Explosions, pistons and mobs cannot destroy it either. `/aetherforge set aetherforge.protect off` turns this protection off.
 
 ## Weapons
 
@@ -150,4 +160,4 @@ The finished file is then in `target/`.
 The workflow in `.github/workflows/build.yml` builds the plugin on every push. The contents of this folder must sit at the root of the repository, including the hidden `.github` folder.
 
 - **Download the file:** open *Actions* in the repository, open the latest run and download *Aetherforge* at the bottom.
-- **Create a release:** push a tag such as `v1.1.0`. The workflow then creates a release with the plugin file attached.
+- **Create a release:** push a tag such as `v1.2.0`. The workflow then creates a release with the plugin file attached.

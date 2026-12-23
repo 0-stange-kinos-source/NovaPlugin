@@ -1,5 +1,6 @@
 package de.aetherforge;
 
+import org.bukkit.World;
 import org.bukkit.block.Block;
 import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.configuration.file.YamlConfiguration;
@@ -140,6 +141,21 @@ public final class DataStore {
 
     public boolean isForge(Block block) {
         return forges.contains(key(block));
+    }
+
+    /** All recorded Aetherforges in loaded chunks. */
+    public Set<Block> loadedForges() {
+        Set<Block> result = new HashSet<>();
+        for (String key : forges) {
+            String[] parts = key.split(",");
+            World world = plugin.getServer().getWorld(UUID.fromString(parts[0]));
+            int x = Integer.parseInt(parts[1]);
+            int z = Integer.parseInt(parts[3]);
+            if (world != null && world.isChunkLoaded(x >> 4, z >> 4)) {
+                result.add(world.getBlockAt(x, Integer.parseInt(parts[2]), z));
+            }
+        }
+        return result;
     }
 
     public void addForge(Block block) {

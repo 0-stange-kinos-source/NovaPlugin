@@ -25,6 +25,7 @@ public final class AetherforgePlugin extends JavaPlugin {
     private Recipes recipes;
     private LevelBlade levelBlade;
     private Stuns stuns;
+    private ForgeDisplays forgeDisplays;
 
     @Override
     public void onEnable() {
@@ -43,6 +44,7 @@ public final class AetherforgePlugin extends JavaPlugin {
         recipes = new Recipes(this);
         levelBlade = new LevelBlade(this);
         stuns = new Stuns(this);
+        forgeDisplays = new ForgeDisplays(this);
 
         register(levelBlade);
         register(stuns);
@@ -57,11 +59,15 @@ public final class AetherforgePlugin extends JavaPlugin {
         command.setTabCompleter(executor);
 
         getServer().getScheduler().runTaskTimer(this, new InventoryScanner(this), 5L, 5L);
+        getServer().getScheduler().runTaskTimer(this, forgeDisplays, 1L, 10L);
         getServer().getScheduler().runTaskTimer(this, data::saveIfDirty, 100L, 100L);
     }
 
     @Override
     public void onDisable() {
+        if (forgeDisplays != null) {
+            forgeDisplays.removeAll();
+        }
         if (stuns != null) {
             stuns.clearAll();
         }
@@ -120,6 +126,10 @@ public final class AetherforgePlugin extends JavaPlugin {
 
     public Stuns stuns() {
         return stuns;
+    }
+
+    public ForgeDisplays forgeDisplays() {
+        return forgeDisplays;
     }
 
     public FileConfiguration cfg() {

@@ -63,6 +63,10 @@ public final class InventoryScanner implements Runnable {
 
     /** Returns the item to keep: the same one, a refreshed one, or null to remove it. */
     private ItemStack check(Player player, ItemStack item, Set<UUID> blades) {
+        if (plugin.items().isForge(item)) {
+            ItemStack refreshed = plugin.items().refreshedForge(item);
+            return refreshed == null ? item : refreshed;
+        }
         Weapon weapon = plugin.items().weapon(item);
         if (weapon == null) {
             return item;

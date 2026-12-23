@@ -16,15 +16,20 @@ import org.bukkit.inventory.EquipmentSlotGroup;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.meta.ItemMeta;
 import org.bukkit.inventory.meta.SkullMeta;
+import org.bukkit.inventory.meta.components.CustomModelDataComponent;
 import org.bukkit.inventory.meta.components.UseCooldownComponent;
 import org.bukkit.persistence.PersistentDataType;
 
 import java.util.List;
 import java.util.Locale;
+import java.util.Objects;
 import java.util.UUID;
 
 /** Creates and recognises the plugin's custom items. */
 public final class Items {
+    /** Increase when build() changes, so that existing weapons are rebuilt. */
+    private static final int BUILD_VERSION = 2;
+
     private final AetherforgePlugin plugin;
     private final NamespacedKey weaponKey;
     private final NamespacedKey instanceKey;
@@ -83,10 +88,22 @@ public final class Items {
 
     private int revision(Weapon weapon) {
         ConfigurationSection section = plugin.cfg().getConfigurationSection("weapons." + weapon.id());
-        return section.getValues(true).entrySet().stream()
+        int settings = section.getValues(true).entrySet().stream()
                 .filter(entry -> !(entry.getValue() instanceof ConfigurationSection))
                 .map(entry -> entry.getKey() + "=" + entry.getValue())
                 .sorted().toList().hashCode();
+        return Objects.hash(BUILD_VERSION, glint(), settings);
+    }
+
+    private boolean glint() {
+        return plugin.cfg().getBoolean("general.enchantment-glint");
+    }
+
+    /** The name the resource pack uses to pick the texture. Without the pack it changes nothing. */
+    private static void setModel(ItemMeta meta, String id) {
+        CustomModelDataComponent model = meta.getCustomModelDataComponent();
+        model.setStrings(List.of("aetherforge:" + id));
+        meta.setCustomModelDataComponent(model);
     }
 
     private ItemStack build(Weapon weapon, UUID instance) {
@@ -95,6 +112,8 @@ public final class Items {
         meta.displayName(plain(plugin.cfg().getString(weapon.path("name"))));
         meta.lore(List.of(plain(plugin.cfg().getString(weapon.path("lore")))));
         meta.setUnbreakable(true);
+        meta.setEnchantmentGlintOverride(glint() ? null : false);
+        setModel(meta, weapon.id());
 
         ConfigurationSection enchantments = plugin.cfg().getConfigurationSection(weapon.path("enchantments"));
         if (enchantments != null) {
@@ -146,6 +165,7 @@ public final class Items {
         ItemStack item = ItemStack.of(Material.CRAFTING_TABLE, amount);
         item.editMeta(meta -> {
             meta.displayName(plain(plugin.cfg().getString("aetherforge.name")));
+            setModel(meta, "aetherforge");
             meta.getPersistentDataContainer().set(forgeKey, PersistentDataType.BOOLEAN, true);
         });
         return item;
@@ -154,6 +174,11 @@ public final class Items {
     public boolean isForge(ItemStack item) {
         return item != null && item.getType() == Material.CRAFTING_TABLE
                 && item.getPersistentDataContainer().has(forgeKey);
+    }
+
+    /** Adds the texture to an Aetherforge from before version 1.2.0; null if it already has it. */
+    public ItemStack refreshedForge(ItemStack item) {
+        return item.getItemMeta().hasCustomModelDataComponent() ? null : forge(item.getAmount());
     }
 
     public boolean isSpecial(ItemStack item) {

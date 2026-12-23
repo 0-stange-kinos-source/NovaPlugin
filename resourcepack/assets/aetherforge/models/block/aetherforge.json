@@ -1,0 +1,12 @@
+{
+  "parent": "minecraft:block/cube",
+  "textures": {
+    "down": "aetherforge:block/aetherforge_bottom",
+    "up": "aetherforge:block/aetherforge_top",
+    "north": "aetherforge:block/aetherforge_front",
+    "west": "aetherforge:block/aetherforge_front",
+    "east": "aetherforge:block/aetherforge_side",
+    "south": "aetherforge:block/aetherforge_side",
+    "particle": "aetherforge:block/aetherforge_front"
+  }
+}

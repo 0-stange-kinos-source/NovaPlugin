@@ -52,6 +52,8 @@ public final class ForgeListener implements Listener {
     public void onPlace(BlockPlaceEvent event) {
         if (plugin.items().isForge(event.getItemInHand())) {
             plugin.data().addForge(event.getBlockPlaced());
+            // One tick later, when the light has been updated.
+            plugin.getServer().getScheduler().runTask(plugin, plugin.forgeDisplays());
         } else {
             // Clears leftovers of a forge that was removed without a break event, e.g. by /fill.
             plugin.data().removeForge(event.getBlockPlaced());
@@ -71,6 +73,7 @@ public final class ForgeListener implements Listener {
             return;
         }
         plugin.data().removeForge(block);
+        plugin.forgeDisplays().run();
         event.setDropItems(false);
         if (!creative) {
             block.getWorld().dropItemNaturally(block.getLocation(), plugin.items().forge(1));

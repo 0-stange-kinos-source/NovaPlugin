@@ -9,11 +9,15 @@ general:
   # Dropped legendaries do not despawn or burn
   protect-dropped-items: true
   announce-crafts: true
+  # Legendaries shimmer like other enchanted items
+  enchantment-glint: false
 
 aetherforge:
   name: "<light_purple><bold>Aetherforge"
   # A placed Aetherforge can only be broken in creative mode
   protect: true
+  # Show the resource pack texture on placed Aetherforges
+  custom-look: true
 
 crafting:
   # Each legendary weapon exists only once
